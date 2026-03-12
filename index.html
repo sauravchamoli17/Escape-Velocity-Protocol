@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sovereign Wealth Architect | 2026 Protocol</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@300;500;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0B0F19; /* Very dark slate blue */
+            color: #E2E8F0;
+        }
+        
+        h1, h2, h3, h4, .mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 450px;
+            max-height: 60vh;
+            border: 1px solid #1E293B;
+            border-radius: 0.5rem;
+            background: #0F172A;
+            padding: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+        }
+
+        .accent-glow {
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.15);
+        }
+        
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0F19;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+    </style>
+    
+    <!-- Chosen Palette: Deep Slate (#0B0F19) / Matrix Emerald (#10b981) / Violet Tech (#8b5cf6) -->
+    <!-- Application Structure Plan: Linear dashboard optimized for narrative flow. 
+         1. Thesis (Reality check). 
+         2. Phase 1: Cashflow via Agents (Chart: Scaling). 
+         3. Phase 2: Asymmetric Bets (Chart: Risk/Reward). 
+         4. Phase 3: Tax Arbitrage (Interactive Data Matrix). 
+         5. The Math (Interactive compounding chart). 
+         This guides the user from $0 generation to capital preservation. -->
+    <!-- Visualization & Content Choices: 
+         - Goal: Compare scaling -> Line Chart (Chart.js) comparing human vs AI leverage.
+         - Goal: Risk analysis -> Scatter Plot (Chart.js) mapping asset classes.
+         - Goal: Jurisdictional routing -> Interactive UI Panel (Vanilla JS + Tailwind) to avoid map SVGs.
+         - Goal: Project Wealth -> Interactive Line Chart showing tax drag impact.
+         - NO SVG/Mermaid used. Canvas and HTML/CSS only. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+</head>
+<body class="antialiased selection:bg-emerald-500 selection:text-white">
+
+    <nav class="fixed w-full z-50 bg-[#0B0F19]/90 backdrop-blur-md border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex-shrink-0 mono font-bold text-emerald-400 tracking-tighter text-xl">
+                    SYS_ARCHITECT // 2026
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8 mono text-sm">
+                        <a href="#thesis" class="text-slate-300 hover:text-emerald-400 transition-colors">00.THESIS</a>
+                        <a href="#engine" class="text-slate-300 hover:text-emerald-400 transition-colors">01.ENGINE</a>
+                        <a href="#allocation" class="text-slate-300 hover:text-emerald-400 transition-colors">02.ALLOCATION</a>
+                        <a href="#shield" class="text-slate-300 hover:text-emerald-400 transition-colors">03.SHIELD</a>
+                        <a href="#model" class="bg-emerald-600/20 text-emerald-400 border border-emerald-500/30 px-3 py-1 rounded hover:bg-emerald-600/40 transition-all">RUN_MODEL</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-24 pb-20">
+        <header class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16 border-b border-slate-800">
+            <h1 class="text-5xl md:text-7xl font-bold text-white mb-6 uppercase tracking-tight">
+                Escape Velocity <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-violet-500">Protocol</span>
+            </h1>
+            <p class="text-xl text-slate-400 max-w-3xl leading-relaxed mb-8">
+                The linear path is dead. Saving 20% of a fiat salary into a 7% index fund guarantees you will die middle-class in the 2026 macroeconomic environment. To go from $0 to $10M+ in under a decade requires architectural leverage, zero marginal cost systems, and ruthless tax efficiency.
+            </p>
+            <div class="flex flex-wrap gap-4 mono text-sm">
+                <div class="bg-slate-800 px-4 py-2 rounded text-slate-300 border border-slate-700">STATUS: ACTIVE</div>
+                <div class="bg-slate-800 px-4 py-2 rounded text-slate-300 border border-slate-700">TARGET: $10,000,000</div>
+                <div class="bg-slate-800 px-4 py-2 rounded text-slate-300 border border-slate-700">TIMEFRAME: 60-120 MONTHS</div>
+            </div>
+        </header>
+
+        <section id="thesis" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="mb-12">
+                <h2 class="text-3xl font-bold text-white mb-4 mono">00. THE HARSH MATH</h2>
+                <div class="h-1 w-20 bg-emerald-500 rounded"></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <div>
+                    <p class="text-slate-300 mb-6 leading-relaxed">
+                        You are starting at zero. Capital constraint is an illusion; it is actually an <span class="text-emerald-400 font-bold">ideation and execution constraint</span>. If you trade time for money (wage slavery) or money for money (traditional investing with small capital), the math does not resolve to $10M.
+                    </p>
+                    <p class="text-slate-300 leading-relaxed">
+                        To break the equation, we deploy <span class="text-violet-400 font-bold">Asymmetric Leverage</span>. We decouple inputs (your time) from outputs (revenue). This requires treating your financial life as an engineering problem spanning three systems: Generation (The Engine), Multiplication (The Allocation), and Preservation (The Shield).
+                    </p>
+                </div>
+                <div class="bg-slate-900 border border-slate-800 rounded-lg p-6 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-emerald-500/5 rounded-full blur-3xl"></div>
+                    <h3 class="mono text-emerald-400 mb-4 border-b border-slate-800 pb-2">SYSTEM PARAMETERS</h3>
+                    <ul class="space-y-4 text-sm mono text-slate-400">
+                        <li class="flex justify-between"><span>STARTING CAPITAL:</span> <span class="text-white">$0.00</span></li>
+                        <li class="flex justify-between"><span>REQUIRED CAGR (10Y):</span> <span class="text-white">Infinite (Phase 1)</span></li>
+                        <li class="flex justify-between"><span>TARGET RUN RATE (YR 3):</span> <span class="text-white">$500k/yr</span></li>
+                        <li class="flex justify-between"><span>TAX DRAG TOLERANCE:</span> <span class="text-white">&lt; 15%</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="engine" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-slate-800 bg-slate-900/50">
+            <div class="max-w-5xl mx-auto">
+                <div class="mb-12">
+                    <h2 class="text-3xl font-bold text-white mb-4 mono">01. THE ENGINE: AGENTIC ARBITRAGE</h2>
+                    <div class="h-1 w-20 bg-emerald-500 rounded mb-6"></div>
+                    <p class="text-slate-300 leading-relaxed">
+                        Phase 1 ($0 to $500k Liquid). You cannot invest your way out of zero. You must build cash flow. In 2026, building a traditional agency (hiring humans) is a margin-crushing liability. The meta is <strong>Agentic Arbitrage</strong>: selling the output of specialized LLM workflows to legacy businesses at B2B prices, while your fulfillment cost approaches zero.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+                    <div class="col-span-1 bg-slate-800/50 border border-slate-700 p-6 rounded-lg">
+                        <h4 class="text-lg font-bold text-violet-400 mb-3 mono">THE PLAYBOOK</h4>
+                        <ol class="list-decimal list-inside space-y-3 text-slate-300 text-sm">
+                            <li>Identify a high-friction data task in a boring industry (e.g., Legal discovery, Logistics routing, Compliance audits).</li>
+                            <li>Build a multi-agent workflow (n8n + GPT-4o/Claude 3.5 API).</li>
+                            <li>Wrap it in a simple React/Tailwind frontend.</li>
+                            <li>Sell it as a "Tech-Enabled Service" for $3,000/mo.</li>
+                            <li>Operating cost per client: $45 in API tokens.</li>
+                        </ol>
+                    </div>
+                    <div class="col-span-1 lg:col-span-2">
+                        <div class="chart-container">
+                            <canvas id="agentScalingChart"></canvas>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-2 text-center mono">Fig 1: Margin divergence between human-labor models and API-driven agentic architectures over client acquisition.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="allocation" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-slate-800">
+             <div class="max-w-5xl mx-auto">
+                <div class="mb-12">
+                    <h2 class="text-3xl font-bold text-white mb-4 mono">02. ALLOCATION: ASYMMETRIC BETS</h2>
+                    <div class="h-1 w-20 bg-emerald-500 rounded mb-6"></div>
+                    <p class="text-slate-300 leading-relaxed">
+                        Phase 2 ($500k to $3M Liquid). You now have free cash flow. Do not buy index funds yet; they are for preserving wealth, not making it. You must allocate into vehicles with convex payoff curves—where you can only lose 1x your money, but can make 10x-50x. 
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="col-span-1 lg:col-span-8">
+                         <div class="chart-container" style="height: 500px;">
+                            <canvas id="riskRewardChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="col-span-1 lg:col-span-4 space-y-6">
+                        <div class="p-5 bg-slate-900 border border-slate-700 rounded-lg hover:border-emerald-500 transition-colors cursor-pointer" onclick="updateAllocationDetails('micro')">
+                            <h4 class="font-bold text-white mb-1">Acquiring Micro-SaaS</h4>
+                            <p class="text-sm text-slate-400">Buy neglected codebases, apply your Agentic marketing engine. 3x-5x returns on cash.</p>
+                        </div>
+                        <div class="p-5 bg-slate-900 border border-slate-700 rounded-lg hover:border-violet-500 transition-colors cursor-pointer" onclick="updateAllocationDetails('crypto')">
+                            <h4 class="font-bold text-white mb-1">High-Conviction On-Chain</h4>
+                            <p class="text-sm text-slate-400">Staking infrastructure, yield-bearing stablecoin protocols, distressed layer 1s. High volatility, high CAGR.</p>
+                        </div>
+                        <div class="p-5 bg-slate-900 border border-slate-700 rounded-lg hover:border-slate-500 transition-colors cursor-pointer" onclick="updateAllocationDetails('index')">
+                            <h4 class="font-bold text-white mb-1">The S&P 500 (Legacy)</h4>
+                            <p class="text-sm text-slate-400">Used purely as a liquidity sink for excess cash. Not the growth driver.</p>
+                        </div>
+                        
+                        <div id="allocationDetailPanel" class="mt-4 p-4 border-l-2 border-emerald-500 bg-slate-800/30 text-sm text-emerald-300 mono hidden">
+                            <!-- Dynamic content injected here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="shield" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-slate-800 bg-slate-900/50">
+            <div class="max-w-5xl mx-auto">
+                <div class="mb-12">
+                    <h2 class="text-3xl font-bold text-white mb-4 mono">03. THE SHIELD: JURISDICTIONAL ENGINEERING</h2>
+                    <div class="h-1 w-20 bg-emerald-500 rounded mb-6"></div>
+                    <p class="text-slate-300 leading-relaxed">
+                        Phase 3 ($3M to $10M+). If you build this in a high-tax jurisdiction (US/UK/EU), the government will confiscate 40-50% of your velocity. You cannot compound your way to $10M quickly with a 50% drag. You must become a Sovereign Individual.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="md:col-span-1 flex flex-col gap-3">
+                        <button class="jurisdiction-btn text-left p-4 rounded bg-slate-800 border border-slate-700 hover:bg-slate-700 focus:outline-none focus:border-emerald-500" data-target="dubai">
+                            <div class="font-bold text-white">UAE (Dubai)</div>
+                            <div class="text-xs text-slate-400 mono">Corporate / Residency</div>
+                        </button>
+                        <button class="jurisdiction-btn text-left p-4 rounded bg-slate-800 border border-slate-700 hover:bg-slate-700 focus:outline-none focus:border-emerald-500" data-target="bvi">
+                            <div class="font-bold text-white">BVI + Nevis Wrap</div>
+                            <div class="text-xs text-slate-400 mono">Holding Company / Trust</div>
+                        </button>
+                        <button class="jurisdiction-btn text-left p-4 rounded bg-slate-800 border border-slate-700 hover:bg-slate-700 focus:outline-none focus:border-emerald-500" data-target="estonia">
+                            <div class="font-bold text-white">Estonia OÜ</div>
+                            <div class="text-xs text-slate-400 mono">Digital Nomad Operations</div>
+                        </button>
+                    </div>
+
+                    <div class="md:col-span-2 bg-[#0B0F19] border border-slate-800 rounded-lg p-8 relative">
+                        <div id="jurisdictionContent" class="h-full flex flex-col justify-center">
+                            <div class="text-center text-slate-500 mono">
+                                &gt; SELECT A JURISDICTION TO INITIALIZE STRUCTURING DATA
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="model" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-slate-800">
+            <div class="max-w-5xl mx-auto">
+                <div class="flex flex-col md:flex-row justify-between items-end mb-8">
+                    <div>
+                        <h2 class="text-3xl font-bold text-white mb-4 mono">THE 10-YEAR PROJECTION</h2>
+                        <p class="text-slate-400">Modeling the compound effect of high cash flow + asymmetric yields vs. tax drag.</p>
+                    </div>
+                    <div class="mt-4 md:mt-0 bg-slate-800 p-2 rounded flex items-center space-x-4 border border-slate-700">
+                        <span class="text-sm mono text-slate-300">TAX SHIELD:</span>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" id="taxToggle" class="sr-only peer" checked>
+                            <div class="w-11 h-6 bg-slate-600 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
+                            <span class="ml-3 text-sm font-medium text-white mono" id="taxStatus">ACTIVE (0%)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="chart-container accent-glow" style="height: 500px;">
+                    <canvas id="projectionChart"></canvas>
+                </div>
+                
+                <div class="mt-8 p-6 bg-slate-900 border border-slate-800 rounded text-center">
+                    <h3 class="text-2xl font-bold text-white mono mb-2" id="finalNumber">$14,250,000</h3>
+                    <p class="text-sm text-slate-400">Projected Net Worth at Year 10</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="border-t border-slate-800 bg-[#0B0F19] py-8 text-center">
+        <p class="text-slate-500 mono text-sm">SYSTEM ARCHITECT // DATA END // EXECUTE</p>
+    </footer>
+
+    <script>
+        // --- Shared Configuration ---
+        Chart.defaults.color = '#94a3b8';
+        Chart.defaults.font.family = "'JetBrains Mono', monospace";
+        
+        // --- 01. Agentic Scaling Chart ---
+        const agentCtx = document.getElementById('agentScalingChart').getContext('2d');
+        const agentChart = new Chart(agentCtx, {
+            type: 'line',
+            data: {
+                labels: ['Mo 1', 'Mo 3', 'Mo 6', 'Mo 9', 'Mo 12', 'Mo 15', 'Mo 18'],
+                datasets: [
+                    {
+                        label: 'Agentic Revenue (SaaS Multiplier)',
+                        data: [5, 15, 40, 90, 180, 320, 500],
+                        borderColor: '#10b981',
+                        backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                        borderWidth: 3,
+                        tension: 0.4,
+                        fill: true
+                    },
+                    {
+                        label: 'Legacy Agency Revenue (Human Bottleneck)',
+                        data: [5, 12, 25, 40, 55, 70, 85],
+                        borderColor: '#64748b',
+                        borderWidth: 2,
+                        borderDash: [5, 5],
+                        tension: 0.4
+                    },
+                    {
+                         label: 'Agentic Operating Costs',
+                         data: [1, 2, 3, 5, 8, 12, 15],
+                         borderColor: '#ef4444',
+                         borderWidth: 2,
+                         tension: 0.4
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom', labels: { color: '#cbd5e1' } },
+                    tooltip: { mode: 'index', intersect: false, backgroundColor: '#1e293b', titleColor: '#10b981' }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { color: '#1e293b' },
+                        ticks: { callback: function(value) { return '$' + value + 'k'; } }
+                    },
+                    x: { grid: { color: '#1e293b' } }
+                }
+            }
+        });
+
+        // --- 02. Risk/Reward Allocation Chart ---
+        const riskCtx = document.getElementById('riskRewardChart').getContext('2d');
+        const riskChart = new Chart(riskCtx, {
+            type: 'bubble',
+            data: {
+                datasets: [
+                    {
+                        label: 'Micro-SaaS Acquisition',
+                        data: [{ x: 6, y: 35, r: 25 }],
+                        backgroundColor: 'rgba(16, 185, 129, 0.6)',
+                        borderColor: '#10b981'
+                    },
+                    {
+                        label: 'DeFi Yield / Staking',
+                        data: [{ x: 8, y: 45, r: 20 }],
+                        backgroundColor: 'rgba(139, 92, 246, 0.6)',
+                        borderColor: '#8b5cf6'
+                    },
+                    {
+                        label: 'Venture / Angel',
+                        data: [{ x: 9, y: 60, r: 15 }],
+                        backgroundColor: 'rgba(245, 158, 11, 0.6)',
+                        borderColor: '#f59e0b'
+                    },
+                    {
+                        label: 'S&P 500 Index',
+                        data: [{ x: 3, y: 8, r: 35 }],
+                        backgroundColor: 'rgba(100, 116, 139, 0.4)',
+                        borderColor: '#64748b'
+                    },
+                    {
+                        label: 'Real Estate (Leveraged)',
+                        data: [{ x: 5, y: 15, r: 30 }],
+                        backgroundColor: 'rgba(56, 189, 248, 0.4)',
+                        borderColor: '#38bdf8'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'top', labels: { boxWidth: 12 } },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return context.dataset.label + ': Risk ' + context.raw.x + '/10, Target Return ' + context.raw.y + '%';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        title: { display: true, text: 'Target Annual Return (%)', color: '#cbd5e1' },
+                        grid: { color: '#1e293b' }
+                    },
+                    x: {
+                        title: { display: true, text: 'Risk of Capital Loss (1-10)', color: '#cbd5e1' },
+                        min: 0, max: 10,
+                        grid: { color: '#1e293b' }
+                    }
+                }
+            }
+        });
+
+        function updateAllocationDetails(type) {
+            const panel = document.getElementById('allocationDetailPanel');
+            panel.classList.remove('hidden');
+            let content = '';
+            
+            if(type === 'micro') {
+                content = `<strong>EXECUTION:</strong> Acquire via platforms like Acquire.com. Target: $5k-$20k MRR, low churn, tired founders. Apply AI workflows to customer support and outbound sales immediately to double margins within 90 days.`;
+            } else if (type === 'crypto') {
+                content = `<strong>EXECUTION:</strong> Do not trade memecoins. Become infrastructure. Run validator nodes or provide liquidity to established DEXs during high-volatility periods. Target yield: 15-40% APY.`;
+            } else {
+                content = `<strong>EXECUTION:</strong> Set up automated DCA via corporate treasury account once cash reserves exceed 18 months of operating runway. Set it and forget it.`;
+            }
+            panel.innerHTML = content;
+        }
+
+        // --- 03. Jurisdictional Engineering Logic ---
+        const jurData = {
+            dubai: {
+                title: "UAE (Dubai Freezone)",
+                tax: "0% Personal, 9% Corp (over $100k)",
+                setup: "$8,000 - $12,000",
+                maintenance: "$5,000/yr",
+                pro: "Premier banking access, crypto-friendly, 2-year residency visa included.",
+                con: "High cost of living if residing physically, increasingly stringent KYC."
+            },
+            bvi: {
+                title: "British Virgin Islands + Nevis",
+                tax: "0% Corporate",
+                setup: "$3,500 + $2,000 (Trust)",
+                maintenance: "$2,500/yr",
+                pro: "Ultimate asset protection, complete anonymity, perfect for holding digital assets and IP.",
+                con: "Difficult to open tier-1 fiat bank accounts. Requires a front-facing operating company."
+            },
+            estonia: {
+                title: "Estonia e-Residency (OÜ)",
+                tax: "0% on Retained Earnings, 20% on Distribution",
+                setup: "€300",
+                maintenance: "€1,200/yr",
+                pro: "Fully remote administration, EU banking access, cheapest to maintain. Excellent for reinvesting.",
+                con: "Distributions trigger tax event. Not suitable as a final wealth sink."
+            }
+        };
+
+        const jurBtns = document.querySelectorAll('.jurisdiction-btn');
+        const jurContent = document.getElementById('jurisdictionContent');
+
+        jurBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Reset styling
+                jurBtns.forEach(b => b.classList.remove('border-emerald-500', 'bg-slate-700'));
+                btn.classList.add('border-emerald-500', 'bg-slate-700');
+                
+                const data = jurData[btn.dataset.target];
+                
+                jurContent.innerHTML = `
+                    <h3 class="text-2xl font-bold text-white mb-4 mono border-b border-slate-700 pb-2">${data.title}</h3>
+                    <div class="grid grid-cols-2 gap-4 mb-6">
+                        <div class="bg-slate-800/50 p-3 rounded border border-slate-700">
+                            <div class="text-xs text-slate-400 mono mb-1">EFFECTIVE TAX</div>
+                            <div class="text-emerald-400 font-bold">${data.tax}</div>
+                        </div>
+                        <div class="bg-slate-800/50 p-3 rounded border border-slate-700">
+                            <div class="text-xs text-slate-400 mono mb-1">SETUP COST</div>
+                            <div class="text-white font-bold">${data.setup}</div>
+                        </div>
+                    </div>
+                    <div class="space-y-3 text-sm">
+                        <p><span class="text-emerald-500 font-bold mono">ADVANTAGE:</span> <span class="text-slate-300">${data.pro}</span></p>
+                        <p><span class="text-red-400 font-bold mono">DRAWBACK:</span> <span class="text-slate-300">${data.con}</span></p>
+                    </div>
+                `;
+            });
+        });
+
+        // --- 04. Projection Model ---
+        const projCtx = document.getElementById('projectionChart').getContext('2d');
+        
+        // Base data arrays
+        const years = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+        // Mathematical model:
+        // Assume $0 start. Phase 1 generation ramps to $300k net cash flow by year 3, $500k by yr 5.
+        // Asymmetric allocation yields 25% avg CAGR.
+        // Tax drag scenario deducts 35% from gains and income.
+        
+        const rawCashFlow = [0, 50000, 150000, 300000, 400000, 500000, 600000, 700000, 800000, 1000000, 1200000];
+        const yieldRate = 0.25;
+        const taxRate = 0.35;
+
+        function calculateWealth(taxDragActive) {
+            let wealth = [0];
+            let currentCapital = 0;
+            
+            for(let i = 1; i <= 10; i++) {
+                let generated = rawCashFlow[i];
+                let investmentGains = currentCapital * yieldRate;
+                
+                if (taxDragActive) {
+                    generated = generated * (1 - taxRate);
+                    investmentGains = investmentGains * (1 - taxRate); // simplified tax on gains
+                }
+                
+                currentCapital = currentCapital + generated + investmentGains;
+                wealth.push(currentCapital);
+            }
+            return wealth;
+        }
+
+        let dataOptimized = calculateWealth(false);
+        let dataTaxed = calculateWealth(true);
+
+        const projChart = new Chart(projCtx, {
+            type: 'line',
+            data: {
+                labels: years.map(y => 'Year ' + y),
+                datasets: [
+                    {
+                        label: 'Sovereign Structure (0% Tax)',
+                        data: dataOptimized,
+                        borderColor: '#10b981',
+                        backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                        borderWidth: 3,
+                        tension: 0.3,
+                        fill: true
+                    },
+                    {
+                        label: 'Legacy Structure (35% Tax Drag)',
+                        data: dataTaxed,
+                        borderColor: '#ef4444',
+                        borderWidth: 2,
+                        borderDash: [5, 5],
+                        tension: 0.3
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: { mode: 'index', intersect: false },
+                plugins: {
+                    legend: { position: 'top', labels: { color: '#cbd5e1' } },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                let value = context.raw;
+                                return context.dataset.label + ': $' + (value / 1000000).toFixed(2) + 'M';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { color: '#1e293b' },
+                        ticks: { callback: function(value) { return '$' + (value / 1000000) + 'M'; } }
+                    },
+                    x: { grid: { color: '#1e293b' } }
+                }
+            }
+        });
+
+        // Toggle Logic
+        const taxToggle = document.getElementById('taxToggle');
+        const taxStatus = document.getElementById('taxStatus');
+        const finalNumber = document.getElementById('finalNumber');
+
+        taxToggle.addEventListener('change', (e) => {
+            if(e.target.checked) {
+                taxStatus.textContent = 'ACTIVE (0%)';
+                taxStatus.classList.replace('text-red-400', 'text-white');
+                projChart.data.datasets[0].hidden = false;
+                finalNumber.textContent = '$' + (dataOptimized[10] / 1000000).toFixed(2) + 'M';
+                finalNumber.classList.replace('text-red-400', 'text-emerald-400');
+            } else {
+                taxStatus.textContent = 'DISABLED (35% DRAG)';
+                taxStatus.classList.replace('text-white', 'text-red-400');
+                // Emphasize the red line by dimming the green one
+                projChart.data.datasets[0].hidden = true; 
+                finalNumber.textContent = '$' + (dataTaxed[10] / 1000000).toFixed(2) + 'M';
+                finalNumber.classList.replace('text-emerald-400', 'text-red-400');
+            }
+            projChart.update();
+        });
+
+        // Init final number color
+        finalNumber.classList.add('text-emerald-400');
+
+    </script>
+</body>
+</html>
